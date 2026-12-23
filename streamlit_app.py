@@ -17,8 +17,10 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 # Use .sql() and convert to a plain list to bypass the Snowpark analyzer bug
-fruit_rows = session.sql("SELECT FRUIT_NAME FROM smoothies.public.fruit_options").collect()
-fruit_options = [row["FRUIT_NAME"] for row in fruit_rows]
+my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fruit_options").collect()
+#fruit_options = [row["FRUIT_NAME"] for row in my_dataframe]
+st.dataframe(data=my_dataframe, use_container_width=True)
+st.stop()
 
 ingredients_list = st.multiselect(
     "Choose up to 5 ingredients:",
