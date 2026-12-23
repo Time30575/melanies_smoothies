@@ -30,6 +30,8 @@ if ingredients_list:
     if st.button("Submit Order", type="primary"):
         for fruit_chosen in ingredients_list:
             ingredients_string = ingredients_string + fruit_chosen + ' '
+            smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+            sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
 
         # Escape single quotes in name_on_order just in case
         safe_name = name_on_order.replace("'", "''")
@@ -46,6 +48,4 @@ if ingredients_list:
 
 # New section to display smoothiefroot nutrition information
 import requests 
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
-#st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
+
