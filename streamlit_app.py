@@ -2,6 +2,7 @@
 import streamlit as st
 import requests
 import pandas as pd
+from snowflake.snowpark.functions import col
 
 
 # Write directly to the app
@@ -18,8 +19,8 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 # Use .sql() and convert to a plain list to bypass the Snowpark analyzer bug
-my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fruit_options")
-#my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'),col('SEARCH_ON'))
+#my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fruit_options")
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'),col('SEARCH_ON'))
 #st.dataframe(data=my_dataframe, use_container_width=True)
 #st.stop()
 
