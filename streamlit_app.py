@@ -1,5 +1,7 @@
 # Import python packages
 import streamlit as st
+import requests 
+
 
 # Write directly to the app
 st.title(f"Customized your smoothies :cup_with_straw: {st.__version__}")
@@ -47,5 +49,4 @@ if ingredients_list:
 
 
 # New section to display smoothiefroot nutrition information
-import requests 
 
