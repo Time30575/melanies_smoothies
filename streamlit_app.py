@@ -39,8 +39,7 @@ ingredients_list = st.multiselect(
 if ingredients_list:
     ingredients_string = ''
 
-    if st.button("Submit Order", type="primary"):
-        for fruit_chosen in ingredients_list:
+    for fruit_chosen in ingredients_list:
             ingredients_string = ingredients_string + fruit_chosen + ' '
 
             search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_chosen, 'SEARCH_ON'].iloc[0]
@@ -49,6 +48,9 @@ if ingredients_list:
             st.subheader(fruit_chosen + ' Nutrition Information')
             smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/{search_on}")
             sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
+    
+    if st.button("Submit Order", type="primary"):
+        
 
         # Escape single quotes in name_on_order just in case
         safe_name = name_on_order.replace("'", "''")
